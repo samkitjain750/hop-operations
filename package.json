@@ -1,0 +1,28 @@
+{
+  "name": "hop-operations",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "dev:backend": "npm run dev -w backend",
+    "dev:frontend": "npm run dev -w frontend",
+    "build": "npm run build -w backend && npm run build -w frontend",
+    "start": "concurrently -n api,web \"npm run start -w backend\" \"npm run preview -w frontend\"",
+    "db:migrate": "npm run db:migrate -w backend",
+    "db:seed": "npm run db:seed -w backend",
+    "db:setup": "npm run db:migrate -w backend && npm run db:seed -w backend",
+    "db:cleanup": "npm run db:cleanup -w backend",
+    "demo:seed": "npm run db:seed-demo -w backend",
+    "check": "bash scripts/check.sh",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@playwright/test": "^1.66.1",
+    "concurrently": "^9.1.2"
+  }
+}

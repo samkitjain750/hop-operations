@@ -1,0 +1,275 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Tablets (up to 1100px, so iPad Pro 13 portrait is included) use the phone shell: bottom bar, no sidebar. */
+@theme {
+  --breakpoint-lg: 1101px;
+}
+
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-display: var(--font-display);
+  --font-heading: var(--font-display);
+  --color-hop-forest: #004838;
+  --color-hop-ink: #171a18;
+  --color-hop-paper: #f5f6f5;
+  --color-hop-white: #ffffff;
+  --color-hop-mint: #a9dccb;
+  --color-hop-press: #f28b38;
+  --color-hop-slate: #5c635e;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-chat-shell: var(--chat-shell);
+  --color-chat-panel: var(--chat-panel);
+  --color-chat-surface: var(--chat-surface);
+  --color-chat-elevated: var(--chat-elevated);
+  --color-chat-hover: var(--chat-hover);
+  --color-chat-border: var(--chat-border);
+  --color-chat-fg: var(--chat-fg);
+  --color-chat-muted: var(--chat-muted);
+  --color-chat-icon: var(--chat-icon);
+  --color-chat-bubble-in: var(--chat-bubble-in);
+  --color-chat-bubble-in-fg: var(--chat-bubble-in-fg);
+  --color-chat-bubble-out: var(--chat-bubble-out);
+  --color-chat-bubble-out-fg: var(--chat-bubble-out-fg);
+  --color-chat-date-bg: var(--chat-date-bg);
+  --color-chat-date-fg: var(--chat-date-fg);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+:root {
+  --font-sans: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo", "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --radius: 0.5rem;
+  /* HOP web app — clean light canvas */
+  --background: #f5f6f5;
+  --foreground: #171a18;
+  --card: #ffffff;
+  --card-foreground: #171a18;
+  --popover: #ffffff;
+  --popover-foreground: #171a18;
+  --primary: #004838;
+  --primary-foreground: #ffffff;
+  --secondary: #e9ecea;
+  --secondary-foreground: #171a18;
+  --muted: #e9ecea;
+  --muted-foreground: #5c635e;
+  --accent: #d4eee4;
+  --accent-foreground: #004838;
+  --destructive: #c45c4a;
+  --border: color-mix(in srgb, #171a18 10%, transparent);
+  --input: color-mix(in srgb, #171a18 12%, transparent);
+  --ring: color-mix(in srgb, #004838 35%, transparent);
+  --chart-1: #004838;
+  --chart-2: #f28b38;
+  --chart-3: #a9dccb;
+  --chart-4: #5c635e;
+  --chart-5: #171a18;
+  --sidebar: #004838;
+  --sidebar-foreground: #d4eee4;
+  --sidebar-primary: #a9dccb;
+  --sidebar-primary-foreground: #004838;
+  --sidebar-accent: color-mix(in srgb, #ffffff 12%, transparent);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: color-mix(in srgb, #ffffff 12%, transparent);
+  --sidebar-ring: color-mix(in srgb, #a9dccb 40%, transparent);
+  --hop-app-bg: #f5f6f5;
+  --hop-app-fg: #171a18;
+  --chat-shell: #f5f6f5;
+  --chat-panel: #eef0ee;
+  --chat-surface: #ffffff;
+  --chat-elevated: #ffffff;
+  --chat-hover: #e9ecea;
+  --chat-border: color-mix(in srgb, #171a18 10%, transparent);
+  --chat-fg: #171a18;
+  --chat-muted: #5c635e;
+  --chat-icon: #5c635e;
+  --chat-bubble-in: #ffffff;
+  --chat-bubble-in-fg: #171a18;
+  --chat-bubble-out: #004838;
+  --chat-bubble-out-fg: #ffffff;
+  --chat-date-bg: #ffffff;
+  --chat-date-fg: #5c635e;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/40;
+  }
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-hop-mint/30;
+  }
+  html {
+    @apply font-sans;
+  }
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+  }
+  .font-mono, code, kbd, samp {
+    font-family: var(--font-mono);
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .hop-app-bg {
+    --sidebar-width: 15rem;
+    @apply min-h-screen bg-[var(--hop-app-bg)] text-[var(--hop-app-fg)];
+  }
+
+  .hop-app-bg.sidebar-collapsed {
+    --sidebar-width: 4.5rem;
+  }
+
+  .hop-stamp {
+    @apply inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium;
+  }
+
+  .hop-ticket {
+    @apply rounded-xl border border-hop-ink/10 bg-hop-white shadow-sm;
+  }
+
+  .hop-card {
+    @apply rounded-xl border border-hop-ink/10 bg-hop-white shadow-sm;
+  }
+
+  .hop-input {
+    @apply h-9 rounded-lg border border-hop-ink/12 bg-hop-white text-sm text-hop-ink placeholder:text-hop-slate focus-visible:border-hop-forest focus-visible:ring-1 focus-visible:ring-hop-forest/25;
+  }
+
+  .hop-textarea {
+    @apply min-h-16 w-full rounded-lg border border-hop-ink/12 bg-hop-white px-2.5 py-2 text-sm text-hop-ink placeholder:text-hop-slate focus-visible:border-hop-forest focus-visible:ring-1 focus-visible:ring-hop-forest/25 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .auth-premium-input:-webkit-autofill,
+  .auth-premium-input:-webkit-autofill:hover,
+  .auth-premium-input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #171a18 !important;
+    caret-color: #171a18;
+    -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+    box-shadow: 0 0 0 1000px #ffffff inset !important;
+  }
+
+  .hop-scrollbar-hidden {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .hop-scrollbar-hidden::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  .hop-scrollbar-premium {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+  }
+
+  .hop-scrollbar-premium:hover {
+    scrollbar-color: color-mix(in srgb, #004838 35%, transparent) transparent;
+  }
+
+  .hop-scrollbar-premium::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .hop-scrollbar-premium::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .hop-scrollbar-premium::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    transition: background-color 0.2s ease;
+  }
+
+  .hop-scrollbar-premium:hover::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, #004838 30%, transparent);
+  }
+
+  .hop-scroll-smooth {
+    scroll-behavior: smooth;
+  }
+
+  .hop-chat-wallpaper {
+    background: #f5f6f5;
+  }
+}
+
+/* Native dropdowns: custom chevron with comfortable right spacing (unlayered so it wins over utility padding). */
+select:not([multiple]):not([size]) {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 2.25rem !important;
+  background-repeat: no-repeat;
+  background-position: right 0.875rem center;
+  background-size: 1rem 1rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  text-overflow: ellipsis;
+}
+
+/* Touch devices and tablets: 44px form controls, 16px text so iOS does not zoom on focus. */
+@media (max-width: 1100px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]),
+  select,
+  textarea {
+    min-height: 2.75rem;
+    font-size: 1rem;
+  }
+}
